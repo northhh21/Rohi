@@ -194,7 +194,7 @@ I appreciate her creativity, commitment, and willingness to learn and adapt. As 
 <section class="band" style="border-radius:20px;padding:40px 28px;margin-bottom:56px"><h2>Let’s talk about your workload</h2><p>Available for freelance work and remote roles.</p><div class="row"><a class="btn" href="#contact">Work with me</a></div></section>
 </div></div><div class="view" id="contact"><div class="wrap"><section>
 <h1>Work with me</h1>
-<p class="lead">Hiring or looking for a freelance assistant? Email or WhatsApp is the fastest way to reach me.</p><p><strong>Availability:</strong> Flexible working hours.</p>
+<p class="lead">Hiring or looking for a freelance assistant? Email or WhatsApp is the fastest way to reach me.</p><p id="c-avail"><strong>Availability:</strong> Flexible working hours.</p>
 <p class="now"><span class="dot"></span><span class="nowtxt">Flexible hours</span></p>
 <div class="builder"><h2>Build your request</h2><p>Tap what you need and I will open WhatsApp with your message ready to send.</p><div class="chips" role="group" aria-label="What do you need help with?"><label class="chip"><input type="checkbox" value="email and calendar management"><span>Email and calendar</span></label><label class="chip"><input type="checkbox" value="customer support"><span>Customer support</span></label><label class="chip"><input type="checkbox" value="social media management"><span>Social media</span></label><label class="chip"><input type="checkbox" value="admin and documents"><span>Admin and documents</span></label><label class="chip"><input type="checkbox" value="research and travel planning"><span>Research and travel</span></label><label class="chip"><input type="checkbox" value="design and video editing"><span>Design and video</span></label></div><label>Your name (optional)<input id="bname" type="text" autocomplete="name"></label><p class="preview" id="bprev" aria-live="polite"></p><a class="btn" id="bsend" href="https://wa.me/2347026520260" target="_blank" rel="noopener">Send on WhatsApp</a></div>
 <div class="two">
@@ -204,6 +204,68 @@ I appreciate her creativity, commitment, and willingness to learn and adapt. As 
 <p>Email: <a href="mailto:kuyetrohiandrew@gmail.com">kuyetrohiandrew@gmail.com</a><br>WhatsApp: <a href="https://wa.me/2347026520260?text=Hello%20Kuyet" target="_blank" rel="noopener">+234 702 652 0260</a><br>LinkedIn: <a href="https://www.linkedin.com/in/kuyet-andrew-203346313" rel="noopener" target="_blank">Kuyet Andrew</a><br>Instagram: <a href="https://www.instagram.com/ro_hee_12" target="_blank" rel="noopener">@ro_hee_12</a><br>TikTok: <a href="https://www.tiktok.com/@rohiandrew" target="_blank" rel="noopener">@rohiandrew</a><br>X: <a href="https://x.com/ro_hee_12" target="_blank" rel="noopener">@ro_hee_12</a><br>Location: Abuja, Nigeria</p>
 <p><a class="btn alt" href="Kuyet_Andrew_Virtual_Assistant_CV.pdf" target="_blank" rel="noopener">Download CV</a></p></div>
 </div></section></div></div><footer><div class="wrap"><p>© 2026 Kuyet Andrew, Virtual Assistant. Abuja, Nigeria.</p><p><a href="mailto:kuyetrohiandrew@gmail.com">kuyetrohiandrew@gmail.com</a> &nbsp; <a href="https://wa.me/2347026520260?text=Hello%20Kuyet" rel="noopener" target="_blank">+234 702 652 0260</a> &nbsp; <a href="https://www.linkedin.com/in/kuyet-andrew-203346313" rel="noopener" target="_blank">LinkedIn</a><a href="https://www.instagram.com/ro_hee_12" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@rohiandrew" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/ro_hee_12" target="_blank" rel="noopener">X</a></p></div></footer><script>
+(function(){
+var DB="https://rohi-site-default-rtdb.firebaseio.com/content.json",CK="ka_content_v1";
+function A(x){return Array.isArray(x)?x:(x&&typeof x==="object"?Object.keys(x).sort(function(a,b){return a-b}).map(function(k){return x[k]}):[])}
+function E(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function R(s){return E(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>")}
+function Q(s,r){return (r||document).querySelector(s)}
+function T(s,v,r){var n=Q(s,r);if(n&&typeof v==="string")n.textContent=v}
+function H(s,h,r){var n=Q(s,r);if(n)n.innerHTML=h}
+function L(a,f){return A(a).map(f).join("")}
+function U(u){return /^https?:\/\//i.test(u||"")?E(u):"#"}
+function apply(d){
+if(!d||typeof d!=="object")return;
+var wa=String(d.contact&&d.contact.whatsapp||"2347026520260").replace(/\D/g,"")||"2347026520260";
+window.KA_WA=wa;
+var avail=typeof d.availability==="string"?d.availability:"Flexible working hours.";
+if(typeof d.chip==="string"){window.KA_CHIP=d.chip;document.querySelectorAll(".nowtxt").forEach(function(n){n.textContent=d.chip})}
+var h=d.hero;
+if(h){var h1=Q("#home h1"),rt=Q("#rot");
+if(h1&&rt&&h1.firstChild&&h1.lastChild){
+var b=typeof h.before==="string"?h.before:h1.firstChild.nodeValue.trim(),r=typeof h.rot==="string"?h.rot:rt.textContent,a=typeof h.after==="string"?h.after:h1.lastChild.nodeValue.trim();
+h1.firstChild.nodeValue=b+" ";rt.textContent=r;h1.lastChild.nodeValue=" "+a;h1.setAttribute("aria-label",b+" "+r+" "+a);
+var w=A(h.rotWords).filter(Boolean);window.KA_W=w.length?w:null;if(window.KA)KA.setRot(r,window.KA_W)}
+T("#home .lead",h.lead);T("#home .card h3",h.handoverTitle);
+var hv=A(h.handover).filter(Boolean);
+if(hv.length){H("#home .checks",L(hv,function(x){return "<li>"+E(x)+"</li>"}));H("#home .count",'<span id="cnt">'+hv.length+"</span> of "+hv.length+" done")}
+var mq=A(h.marquee).filter(Boolean);
+if(mq.length){var sp=L(mq,function(x){return "<span>"+E(x)+"</span>"});H("#home .track",sp+sp)}
+if(window.KA)KA.arm()}
+if(A(d.help).length)H("#home ul.list",L(d.help,function(x){return "<li><h3>"+E(x.title)+"</h3><p>"+E(x.text)+"</p></li>"}));
+if(d.testimonial){var t=d.testimonial;if(typeof t.text==="string")H("#home blockquote p",t.text.split(/\n\s*\n/).filter(function(p){return p.trim()}).map(function(p){return E(p.trim())}).join("</p><p>"));T("#home blockquote footer",t.by)}
+if(A(d.background).length)H("#home ul.tags",L(d.background,function(x){return "<li>"+E(x)+"</li>"}));
+if(d.homeCta){T("#home section.band h2",d.homeCta.title);T("#home section.band p",d.homeCta.text)}
+var ab=d.about,ss=document.querySelectorAll("#about .wrap > section");
+if(ab&&ss.length>=5){
+ss[0].innerHTML="<h1>About Kuyet</h1><p class=\"lead\">"+E(ab.lead)+"</p><p><strong>Availability:</strong> "+E(avail)+"</p>"+L(ab.paras,function(p){return "<p>"+R(p)+"</p>"});
+ss[1].innerHTML="<h2>Why I chose to be a virtual assistant</h2>"+L(ab.why,function(p){return "<p>"+R(p)+"</p>"})}
+if(A(d.experience).length&&ss.length>=5)H("ul.list",L(d.experience,function(x){return "<li><div><h3>"+E(x.role)+"</h3><p class=\"meta\">"+E(x.org)+"<br>"+E(x.dates)+"</p></div><ul>"+L(x.bullets,function(b){return "<li>"+E(b)+"</li>"})+"</ul></li>"}),ss[2]);
+var ed=d.education;
+if(ed&&ss.length>=5)ss[3].innerHTML="<div class=\"two\"><div><h2>Education</h2><h3>"+E(ed.degree)+"</h3><p class=\"meta\">"+E(ed.meta)+"</p><p><strong>"+E(ed.nyscTitle)+"</strong><br>"+E(ed.nyscText)+"</p><div><h2>Certifications</h2>"+L(ed.certs,function(c){return "<p>"+R(c)+"</p>"})+"</div></div></div>";
+if(A(d.tools).length&&ss.length>=5)H("ul.tags",L(d.tools,function(x){return "<li>"+E(x)+"</li>"}),ss[4]);
+var sv=d.services,vs=document.querySelectorAll("#services .wrap > section");
+if(sv&&A(sv.items).length&&vs.length>=3)vs[0].innerHTML="<h1>Services</h1><p class=\"lead\">"+E(sv.lead)+"</p><ul class=\"list\">"+L(sv.items,function(x){var ex=(x.before||x.after)?"<details class=\"ex\"><summary>See an example</summary><div class=\"ba\"><div><b>Before</b>"+E(x.before)+"</div><div><b>After</b>"+E(x.after)+"</div></div></details>":"";return "<li><h3>"+E(x.title)+"</h3><ul>"+L(x.bullets,function(b){return "<li>"+E(b)+"</li>"})+"</ul>"+ex+"</li>"})+"</ul>";
+if(A(d.steps).length&&vs.length>=3)H("ol.steps",L(d.steps,function(x){return "<li><div><h3>"+E(x.title)+"</h3><p>"+E(x.text)+"</p></div></li>"}),vs[1]);
+if(d.servicesCta&&vs.length>=3){T("h2",d.servicesCta.title,vs[2]);T("p",d.servicesCta.text,vs[2])}
+var c=d.contact;
+if(c){
+var em=E(c.email||"kuyetrohiandrew@gmail.com"),wl="https://wa.me/"+wa+"?text=Hello%20Kuyet",wd=E(c.whatsappDisplay||("+"+wa)),ig=E(c.instagram||""),tk=E(c.tiktok||""),xx=E(c.x||""),li=U(c.linkedin);
+T("#contact .lead",c.lead);var av=Q("#c-avail");if(av)av.innerHTML="<strong>Availability:</strong> "+E(avail);
+T("#contact .builder > p",c.builderText);
+if(A(c.chips).length)H("#contact .chips",L(c.chips,function(x){return "<label class=\"chip\"><input type=\"checkbox\" value=\""+E(x.value)+"\"><span>"+E(x.label)+"</span></label>"}));
+var bs=Q("#bsend");if(bs)bs.href="https://wa.me/"+wa;
+H("#contact .two > div","<h2>Get in touch</h2><p class=\"row\" style=\"margin-top:0\"><a class=\"btn\" href=\"mailto:"+em+"?subject=Hello%20Kuyet\">Email me</a><a class=\"btn alt\" href=\""+wl+"\" target=\"_blank\" rel=\"noopener\">Chat on WhatsApp</a></p><p>Email: <a href=\"mailto:"+em+"\">"+em+"</a><br>WhatsApp: <a href=\""+wl+"\" target=\"_blank\" rel=\"noopener\">"+wd+"</a><br>LinkedIn: <a href=\""+li+"\" rel=\"noopener\" target=\"_blank\">Kuyet Andrew</a><br>Instagram: <a href=\"https://www.instagram.com/"+ig+"\" target=\"_blank\" rel=\"noopener\">@"+ig+"</a><br>TikTok: <a href=\"https://www.tiktok.com/@"+tk+"\" target=\"_blank\" rel=\"noopener\">@"+tk+"</a><br>X: <a href=\"https://x.com/"+xx+"\" target=\"_blank\" rel=\"noopener\">@"+xx+"</a><br>Location: "+E(c.location)+"</p><p><a class=\"btn alt\" href=\"Kuyet_Andrew_Virtual_Assistant_CV.pdf\" target=\"_blank\" rel=\"noopener\">Download CV</a></p>");
+var fp=document.querySelectorAll("footer .wrap > p");
+if(fp.length>1)fp[1].innerHTML="<a href=\"mailto:"+em+"\">"+em+"</a> &nbsp; <a href=\""+wl+"\" rel=\"noopener\" target=\"_blank\">"+wd+"</a> &nbsp; <a href=\""+li+"\" rel=\"noopener\" target=\"_blank\">LinkedIn</a><a href=\"https://www.instagram.com/"+ig+"\" target=\"_blank\" rel=\"noopener\">Instagram</a><a href=\"https://www.tiktok.com/@"+tk+"\" target=\"_blank\" rel=\"noopener\">TikTok</a><a href=\"https://x.com/"+xx+"\" target=\"_blank\" rel=\"noopener\">X</a>";
+if(window.KA)KA.build()}
+if(d.footer&&typeof d.footer.text==="string"){var f0=Q("footer .wrap > p");if(f0)f0.textContent=d.footer.text}
+}
+try{var cc=localStorage.getItem(CK);if(cc)apply(JSON.parse(cc))}catch(e){}
+function load(){try{fetch(DB,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){if(!d||typeof d!=="object")return;try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}apply(d)}).catch(function(){})}catch(e){}}
+if(document.readyState==="complete")load();else addEventListener("load",load);
+})();
+</script><script>
 (function(){var T={home:"Home",about:"About",services:"Services",contact:"Contact"};
 function show(){var h=(location.hash||"#home").slice(1);if(!T[h])h="home";
 document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id===h)});
@@ -216,7 +278,7 @@ show()})();
 (function(){
 var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function tick(){var t="";try{t=", Abuja time "+new Date().toLocaleTimeString("en-US",{timeZone:"Africa/Lagos",hour:"numeric",minute:"2-digit"})}catch(e){}
-document.querySelectorAll(".nowtxt").forEach(function(n){n.textContent="Flexible hours"})}
+document.querySelectorAll(".nowtxt").forEach(function(n){n.textContent=window.KA_CHIP||"Flexible hours"})}
 tick();setInterval(tick,30000);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".view section").forEach(function(s){s.classList.add("rv");io.observe(s)});
@@ -225,15 +287,16 @@ lis.forEach(function(l){l.classList.remove("done")});clearTimeout(arm.t);if(arm.
 if(RM){lis.forEach(function(l){l.classList.add("done")});cnt.textContent=lis.length;return}
 cnt.textContent="0";arm.o=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;arm.o.disconnect();var i=0;(function next(){if(i>=lis.length)return;lis[i].classList.add("done");i++;cnt.textContent=i;arm.t=setTimeout(next,700)})()},{threshold:.6});arm.o.observe(card)}
 arm();addEventListener("hashchange",function(){if((location.hash||"#home")==="#home")arm()});
-var rot=document.getElementById("rot"),W=["inbox","calendar","customers","social posts","travel plans","reports"],full=rot.textContent,hh=rot.parentNode;
+var rot=document.getElementById("rot"),W=window.KA_W||["inbox","calendar","customers","social posts","travel plans","reports"],full=rot.textContent,hh=rot.parentNode;
 function fit(){rot.textContent=full;hh.style.minHeight="";hh.style.minHeight=hh.offsetHeight+"px"}
 if(!RM){setTimeout(function(){fit();var i=0;setInterval(function(){rot.classList.add("out");setTimeout(function(){i=(i+1)%W.length;rot.textContent=W[i];rot.classList.remove("out")},260)},2400);rot.textContent=W[0]},2200);
 var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){var c=rot.textContent;fit();rot.textContent=c},300)})}
-var boxes=document.querySelectorAll(".chips input"),nm=document.getElementById("bname"),pv=document.getElementById("bprev"),sd=document.getElementById("bsend");
-function build(){var l=[].filter.call(boxes,function(b){return b.checked}).map(function(b){return b.value}),n=nm.value.trim(),m="Hello Kuyet, ";
+var nm=document.getElementById("bname"),pv=document.getElementById("bprev"),sd=document.getElementById("bsend");
+function build(){var l=[].filter.call(document.querySelectorAll(".chips input"),function(b){return b.checked}).map(function(b){return b.value}),n=nm.value.trim(),m="Hello Kuyet, ";
 if(n)m+="I am "+n+". ";
 if(l.length){var s=l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0];m+="I need help with "+s+"."}else m+="I would like to talk about working together.";
-pv.textContent=m;sd.href="https://wa.me/2347026520260?text="+encodeURIComponent(m)}
-boxes.forEach(function(b){b.addEventListener("change",build)});nm.addEventListener("input",build);build();
+pv.textContent=m;sd.href="https://wa.me/"+(window.KA_WA||"2347026520260")+"?text="+encodeURIComponent(m)}
+document.querySelector(".chips").addEventListener("change",build);nm.addEventListener("input",build);build();
+window.KA={arm:arm,build:build,setRot:function(f,w){full=f;if(w&&w.length)W=w;if(RM)rot.textContent=full}};
 })();
 </script></body></html>

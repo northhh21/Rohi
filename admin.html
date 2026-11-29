@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#000000"><title>Edit my website</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#000;--card:#111418;--line:#262c33;--ink:#eef2f6;--mut:#9aa6b2;--acc:#f4b942;--ok:#4ade80;--bad:#f87171}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:0 0 110px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+h1{font-size:1.5rem;margin:24px 0 4px}h2{font-size:1.05rem;margin:0}
+p.sub{color:var(--mut);margin:0 0 18px}
+.hide{display:none!important}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+.hint{color:var(--mut);font-weight:400;font-size:.82rem;display:block;margin-top:2px}
+input,textarea{width:100%;background:#0b0e11;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:#1a2027;color:var(--ink);padding:11px 14px;min-height:44px;cursor:pointer}
+button.pri{background:var(--acc);color:#111;border-color:var(--acc)}
+button.sm{min-height:40px;min-width:44px;padding:8px 12px}
+button.del{color:var(--bad)}
+button:disabled{opacity:.5}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:12px 0}
+details.sec>summary{list-style:none;padding:16px;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1}
+details.sec[open]>summary::after{content:"–"}
+.body{padding:0 16px 16px}
+.row{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.row>.f{flex:1;min-width:0}
+.row .b{display:flex;gap:6px}
+.item{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#0b0e11}
+.item>summary{padding:12px 14px;cursor:pointer;font-weight:600;list-style:none}
+.item>summary::-webkit-details-marker{display:none}
+.item>.in{padding:0 14px 14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{padding:12px 14px;border-radius:10px;margin:12px 0;font-size:.95rem}
+.msg.ok{background:#0f2a1a;color:var(--ok)}.msg.bad{background:#2d1212;color:var(--bad)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#000d;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:10px;align-items:center;padding:0}
+.bar .st{flex:1;color:var(--mut);font-size:.85rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:max(12px,env(safe-area-inset-top,0px))}
+a{color:var(--acc)}
+</style></head><body>
+<div class="wrap">
+<div class="top"><span></span><button class="sm hide" id="out">Log out</button></div>
+<h1>Edit my website</h1>
+<p class="sub">Change anything below, then tap <b>Save changes</b>. The live site updates within seconds.</p>
+
+<form id="login">
+<label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email" required>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<div class="tools"><button class="pri" type="submit" id="lg">Log in</button><button type="button" id="fg">Forgot password</button></div>
+</form>
+<div id="msg"></div>
+<div id="app" class="hide"></div>
+</div>
+<div class="bar hide" id="bar"><div class="wrap"><span class="st" id="st">No changes yet</span><button class="pri" id="save" disabled>Save changes</button></div></div>
+
+<script id="defaults" type="application/json">{"availability": "Flexible working hours.", "chip": "Flexible hours", "hero": {"before": "Kuyet Andrew keeps your", "rot": "inbox, calendar and customers", "after": "in order.", "lead": "Virtual Assistant and Social Media Manager for busy founders and teams. I provide administrative support, customer support, content creation and social media assistance remotely.", "handoverTitle": "An example day’s handover", "handover": ["Inbox sorted and replies drafted", "Tomorrow’s meetings confirmed on the calendar", "Customer questions answered and logged", "Weekly report prepared in Google Docs", "Social posts scheduled for the week"], "marquee": ["Email management", "Calendar management", "Customer support", "Instagram", "TikTok", "X", "Canva", "CapCut", "Google Workspace", "Microsoft Office", "Data entry", "Travel planning"], "rotWords": ["inbox", "calendar", "customers", "social posts", "travel plans", "reports"]}, "help": [{"title": "Administrative support", "text": "Email and calendar management, data entry, document management and meeting coordination."}, {"title": "Customer support", "text": "Clear, professional replies to your customers and clients, with every conversation tracked."}, {"title": "Social media assistance", "text": "Content scheduling plus branded graphics in Canva and short videos in CapCut."}, {"title": "Research and travel planning", "text": "Accurate research and organised itineraries so decisions are easier to make."}], "testimonial": {"text": "At KLAVE, we believe that building something meaningful takes more than a good idea. It takes people who are willing to contribute, take ownership, and bring ideas to life.\n\n\nWorking with Kuyet has been a valuable part of our journey. She has contributed to KLAVE’s social media presence, helping translate our vision and product direction into engaging content while supporting how we communicate with our growing audience.\n\n\nI appreciate her creativity, commitment, and willingness to learn and adapt. As we continue building KLAVE, I’m grateful to have people who believe in the vision and are willing to play their part in bringing it to life.", "by": "Benedict Patrick, CEO, KLAVE and Northhhern Labs"}, "background": ["Virtual Assistant training, FavofAfrica", "Social Media Manager, KLAVE", "Technical support for a US client", "Two SIWES placements at NAFDAC", "Financial Secretary, Arewa Community", "Campus Ambassador, Cowrywise", "Google Workspace and Microsoft Office"], "homeCta": {"title": "Need dependable support?", "text": "Hiring for a remote role or looking for a freelance assistant? Get in touch and I will reply."}, "about": {"lead": "A detail-oriented virtual assistant who helps teams stay organised, efficient and productive in remote settings.", "paras": ["I have experience in administrative operations, customer communication, technical support, internet research, document management, social media assistance and digital organisation. I manage competing priorities with accuracy and professionalism.", "I have grown my own Instagram account to more than **3,700 followers**, building an audience through consistent social content.", "I completed Virtual Assistant training through FavofAfrica and two SIWES placements at NAFDAC, which built my organisation, documentation and communication skills in structured work environments. People describe me as dependable, adaptable and proactive."], "why": ["I got into virtual assistance because I enjoy being organised, helping people get things done, and making work easier for others. I was also interested in exploring remote work and developing digital skills that I could use across different industries.", "Over time, I became more interested in administrative support, customer service, and social media management. I see it as an opportunity to keep learning, grow professionally, and build a career."]}, "experience": [{"role": "Social Media Manager", "org": "KLAVE, an AI-powered beat marketplace", "dates": "2026 to present", "bullets": ["Run Instagram and X for a pre-launch product, producing graphics and short-form videos in Canva and CapCut.", "Plan and schedule content across three channels, adapting product messaging to each platform.", "Track engagement across platforms to guide future content."]}, {"role": "Social Media Manager (Volunteer)", "org": "Rental e-commerce brand", "dates": "May 2024 to November 2024", "bullets": ["Created 20+ branded graphics and short-form videos in Canva and CapCut.", "Managed the brand’s visual identity and produced content promoting its rental services."]}, {"role": "Technical Support Specialist", "org": "US-based client, remote", "dates": "2024 to 2026", "bullets": ["Resolve 50+ technical support tickets each month, managing issues from triage through resolution and follow-up.", "Document issues, steps taken and resolutions while maintaining accurate, confidential records.", "Flag recurring problems and share feedback with the team."]}, {"role": "SIWES Intern, NAFDAC", "org": "National Agency for Food and Drug Administration and Control", "dates": "Aug–Sep 2024 and Jul–Sep 2025", "bullets": ["Supported administration, documentation and record management in a regulated laboratory.", "Handled data entry, filing and document organisation in line with standard procedures.", "Prepared reports and kept accurate records while protecting confidential information."]}, {"role": "Financial Secretary (Treasurer)", "org": "Arewa Community, Veritas University, Abuja", "dates": "2025–2026", "bullets": ["Managed financial records for an 80+ member student community, tracking income and expenditure of around $2,000.", "Supported transparent financial reporting, budget planning and event budgeting."]}, {"role": "Campus Ambassador", "org": "Cowrywise", "dates": "2025–2026", "bullets": ["Promoted financial literacy through campus outreach reaching 50 to 100 students each semester.", "Created digital content to grow engagement across student communities."]}], "education": {"degree": "B.Sc. Biochemistry", "meta": "Veritas University, Abuja, 2022 to 2026", "nyscTitle": "NYSC service year", "nyscText": "Started November 2026", "certs": ["**Virtual Assistant Training**, FavofAfrica", "**Certificate of Service, Financial Secretary (Treasurer)**, Arewa Community, Veritas University, 2025–2026"]}, "tools": ["Google Docs", "Google Sheets", "Google Drive", "Google Calendar", "Gmail", "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint", "Canva", "CapCut", "Zoom", "Google Meet", "Slack", "ChatGPT", "Claude", "Gemini"], "services": {"lead": "Remote support for individuals, small businesses and teams. Tell me what is taking up your time and I will take it off your plate.", "items": [{"title": "Administrative support", "bullets": ["Document preparation in Microsoft Office and Google Workspace", "Data entry and structured digital filing in Google Drive", "Task tracking and prioritisation"], "before": "", "after": ""}, {"title": "Email and calendar management", "bullets": ["Inbox organisation and professional correspondence", "Scheduling appointments and coordinating meetings"], "before": "Unread emails piling up, overlapping meetings and replies waiting for days.", "after": "Inbox sorted, replies drafted and one clear calendar with reminders."}, {"title": "Customer support", "bullets": ["Clear, courteous customer communication", "Basic CRM updates and follow-ups"], "before": "Questions scattered across DMs and emails with no record of who was answered.", "after": "Every question answered politely and logged in one place."}, {"title": "Social media assistance", "bullets": ["Account management and content scheduling on Instagram, TikTok and X", "Branded graphics and promotional visuals in Canva", "Short-form videos in CapCut with captions, music and transitions"], "before": "Posting whenever there is time, with no plan for the week.", "after": "A week of posts planned, designed and scheduled across Instagram, TikTok and X."}, {"title": "Research and travel planning", "bullets": ["Online research compiled into clear, accurate summaries", "Travel itineraries covering transport, accommodation and activities"], "before": "", "after": ""}, {"title": "Reports and finance records", "bullets": ["Report preparation and record keeping", "Income and expenditure tracking in spreadsheets"], "before": "", "after": ""}]}, "steps": [{"title": "You tell me what you need", "text": "Email me with the tasks you want off your plate and any deadlines."}, {"title": "We agree the scope", "text": "We settle what I will handle, which tools we will use and how we will stay in touch."}, {"title": "I get started and keep you updated", "text": "I work through the tasks and send you clear updates as they are done."}], "servicesCta": {"title": "Let’s talk about your workload", "text": "Available for freelance work and remote roles."}, "contact": {"lead": "Hiring or looking for a freelance assistant? Email or WhatsApp is the fastest way to reach me.", "builderText": "Tap what you need and I will open WhatsApp with your message ready to send.", "chips": [{"label": "Email and calendar", "value": "email and calendar management"}, {"label": "Customer support", "value": "customer support"}, {"label": "Social media", "value": "social media management"}, {"label": "Admin and documents", "value": "admin and documents"}, {"label": "Research and travel", "value": "research and travel planning"}, {"label": "Design and video", "value": "design and video editing"}], "email": "kuyetrohiandrew@gmail.com", "whatsapp": "2347026520260", "whatsappDisplay": "+234 702 652 0260", "linkedin": "https://www.linkedin.com/in/kuyet-andrew-203346313", "instagram": "ro_hee_12", "tiktok": "rohiandrew", "x": "ro_hee_12", "location": "Abuja, Nigeria"}, "footer": {"text": "© 2026 Kuyet Andrew, Virtual Assistant. Abuja, Nigeria."}}</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,get,set} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const app=initializeApp({apiKey:"AIzaSyD9kj1dsHVbY_txEkjAI0s8-DGuY6BvS-c",authDomain:"rohi-site.firebaseapp.com",databaseURL:"https://rohi-site-default-rtdb.firebaseio.com",projectId:"rohi-site",appId:"1:582796986490:web:a357e420f210e693c293c3"});
+const auth=getAuth(app),db=getDatabase(app);
+const DEF=JSON.parse(document.getElementById("defaults").textContent);
+const $=id=>document.getElementById(id);
+const T=(p,l,h)=>({p,l,t:"text",h}),A=(p,l,h)=>({p,l,t:"area",h}),LS=(p,l,h,rich)=>({p,l,t:"list",h,rich});
+const OB=(p,item,add,fields)=>({p,t:"objs",item,add,fields});
+const BOLD="Tip: put **two stars** around words to make them bold.";
+const SECTIONS=[
+{id:"basics",title:"Basics (used in several places)",fields:[T("availability","Availability text","Shown on the About and Contact pages"),T("chip","Small badge text","The little green dot badge, e.g. Flexible hours"),T("footer.text","Footer line")]},
+{id:"hero",title:"Home: top of the page",fields:[T("hero.before","Headline: first part"),T("hero.rot","Headline: highlighted words","Shown first, before the words below start rotating"),T("hero.after","Headline: last part"),LS("hero.rotWords","Rotating words","One word or phrase per box"),A("hero.lead","Intro paragraph"),T("hero.handoverTitle","Checklist card title"),LS("hero.handover","Checklist items","These tick off one by one"),LS("hero.marquee","Scrolling skills strip","One skill per box")]},
+{id:"help",title:"Home: How I can help",fields:[OB("help","title","Add a card",[T("title","Title"),A("text","Text")])]},
+{id:"testimonial",title:"Home: Testimonial",fields:[A("testimonial.text","Testimonial","Leave a blank line between paragraphs"),T("testimonial.by","Who it is from")]},
+{id:"background",title:"Home: Background I bring",fields:[LS("background","Items")]},
+{id:"homeCta",title:"Home: Call to action box",fields:[T("homeCta.title","Title"),A("homeCta.text","Text")]},
+{id:"about",title:"About page",fields:[A("about.lead","Intro"),LS("about.paras","Paragraphs",BOLD,true),LS("about.why","Why I chose to be a virtual assistant (paragraphs)",BOLD,true)]},
+{id:"experience",title:"About page: Experience",fields:[OB("experience","role","Add a job",[T("role","Job title"),T("org","Company or place"),T("dates","Dates"),LS("bullets","What I did","One bullet per box")])]},
+{id:"education",title:"About page: Education and certifications",fields:[T("education.degree","Degree"),T("education.meta","School and years"),T("education.nyscTitle","Extra title (e.g. NYSC service year)"),T("education.nyscText","Extra detail"),LS("education.certs","Certifications",BOLD,true)]},
+{id:"tools",title:"About page: Tools I use",fields:[LS("tools","Tools")]},
+{id:"services",title:"Services page",fields:[A("services.lead","Intro"),OB("services.items","title","Add a service",[T("title","Service name"),LS("bullets","What it includes","One bullet per box"),A("before","Example: Before","Leave Before and After empty to hide the example"),A("after","Example: After")])]},
+{id:"steps",title:"Services page: How we would work together",fields:[OB("steps","title","Add a step",[T("title","Step title"),A("text","Text")])]},
+{id:"servicesCta",title:"Services page: Call to action box",fields:[T("servicesCta.title","Title"),A("servicesCta.text","Text")]},
+{id:"contact",title:"Contact page and links",fields:[A("contact.lead","Intro"),A("contact.builderText","Text above the request builder"),OB("contact.chips","label","Add an option",[T("label","Button label"),T("value","Words used in the WhatsApp message","e.g. customer support")]),T("contact.email","Email"),T("contact.whatsapp","WhatsApp number, digits only","Country code first, no plus sign, e.g. 2347026520260"),T("contact.whatsappDisplay","WhatsApp number as shown on the site"),T("contact.linkedin","LinkedIn link","The full link starting with https://"),T("contact.instagram","Instagram username","Without the @"),T("contact.tiktok","TikTok username","Without the @"),T("contact.x","X username","Without the @"),T("contact.location","Location")]}
+];
+const gp=(o,p)=>p.split(".").reduce((a,k)=>a==null?undefined:a[k],o);
+const sp=(o,p,v)=>{const ks=p.split(".");const l=ks.pop();let c=o;ks.forEach(k=>{if(c[k]==null||typeof c[k]!=="object")c[k]={};c=c[k]});c[l]=v};
+const arr=x=>Array.isArray(x)?x:(x&&typeof x==="object"?Object.keys(x).sort((a,b)=>a-b).map(k=>x[k]):[]);
+function fix(fields,o){fields.forEach(f=>{const v=gp(o,f.p);if(f.t==="list")sp(o,f.p,arr(v).map(String));else if(f.t==="objs"){const a=arr(v).map(it=>{it=(it&&typeof it==="object")?it:{};fix(f.fields,it);return it});sp(o,f.p,a)}})}
+let data=null,dirty=false;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const isO=x=>x&&typeof x==="object"&&!Array.isArray(x);
+function merge(a,b){if(!isO(a)||!isO(b))return b;Object.keys(b).forEach(k=>{a[k]=(isO(a[k])&&isO(b[k]))?merge(a[k],b[k]):b[k]});return a}
+function mark(){if(dirty)return;dirty=true;$("save").disabled=false;$("st").textContent="You have unsaved changes"}
+function msg(t,c){$("msg").innerHTML=t?`<div class="msg ${c}">${t}</div>`:""}
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+function lab(f){return `<label>${esc(f.l)}${f.h?`<span class="hint">${esc(f.h)}</span>`:""}</label>`}
+function build(fields,obj,box,redraw,pre){
+fields.forEach(f=>{
+const w=document.createElement("div");
+if(f.t==="text"||f.t==="area"){
+w.innerHTML=lab(f);const el=document.createElement(f.t==="text"?"input":"textarea");el.value=gp(obj,f.p)||"";
+el.addEventListener("input",()=>{sp(obj,f.p,el.value);mark()});w.appendChild(el)}
+else if(f.t==="list"){
+w.innerHTML=lab(f);const list=gp(obj,f.p)||[];sp(obj,f.p,list);
+list.forEach((v,i)=>{const r=document.createElement("div");r.className="row";const long=f.rich||v.length>60||v.includes("\n");
+r.innerHTML=`<div class="f"></div><div class="b"><button class="sm" title="Move up">↑</button><button class="sm" title="Move down">↓</button><button class="sm del" title="Remove">✕</button></div>`;
+const el=document.createElement(long?"textarea":"input");el.value=v;el.addEventListener("input",()=>{list[i]=el.value;mark()});r.firstChild.appendChild(el);
+const bs=r.querySelectorAll("button");
+bs[0].onclick=()=>{if(i>0){[list[i-1],list[i]]=[list[i],list[i-1]];mark();redraw()}};
+bs[1].onclick=()=>{if(i<list.length-1){[list[i+1],list[i]]=[list[i],list[i+1]];mark();redraw()}};
+bs[2].onclick=()=>{list.splice(i,1);mark();redraw()};w.appendChild(r)});
+const ad=document.createElement("button");ad.textContent="+ Add";ad.onclick=()=>{list.push("");mark();redraw()};w.appendChild(ad)}
+else if(f.t==="objs"){
+const list=gp(obj,f.p)||[];sp(obj,f.p,list);
+list.forEach((it,i)=>{const d=document.createElement("details");d.className="item";const key=pre+f.p+"#"+i;d.dataset.key=key;
+const s=document.createElement("summary");s.textContent=(i+1)+". "+(it[f.item]||"(empty)");d.appendChild(s);
+const inn=document.createElement("div");inn.className="in";d.appendChild(inn);
+build(f.fields,it,inn,redraw,key+"/");
+const t=document.createElement("div");t.className="tools";t.innerHTML=`<button class="sm">↑ Move up</button><button class="sm">↓ Move down</button><button class="sm del">Remove</button>`;
+const bs=t.querySelectorAll("button");
+bs[0].onclick=()=>{if(i>0){[list[i-1],list[i]]=[list[i],list[i-1]];mark();redraw()}};
+bs[1].onclick=()=>{if(i<list.length-1){[list[i+1],list[i]]=[list[i],list[i+1]];mark();redraw()}};
+bs[2].onclick=()=>{if(confirm("Remove this item?")){list.splice(i,1);mark();redraw()}};
+inn.appendChild(t);w.appendChild(d)});
+const ad=document.createElement("button");ad.textContent="+ "+f.add;ad.onclick=()=>{const n={};f.fields.forEach(g=>{if(g.t==="list")n[g.p]=[];else n[g.p]=""});list.push(n);mark();redraw()};w.appendChild(ad)}
+box.appendChild(w)})}
+function drawSection(s,body){
+const open=[...body.querySelectorAll("details.item[open]")].map(d=>d.dataset.key);
+body.innerHTML="";build(s.fields,data,body,()=>drawSection(s,body),"");
+body.querySelectorAll("details.item").forEach(d=>{if(open.includes(d.dataset.key))d.open=true});
+const t=document.createElement("div");t.className="tools";const rs=document.createElement("button");rs.className="sm";rs.textContent="Restore this section to the original text";
+rs.onclick=()=>{if(!confirm("Put this section back to how it was originally? Your edits in it will be lost."))return;s.fields.forEach(f=>{const k=f.p.split(".");sp(data,f.p,clone(gp(DEF,f.p)))});fix(s.fields,data);mark();drawSection(s,body)};
+t.appendChild(rs);body.appendChild(t)}
+function draw(){const a=$("app");a.innerHTML="";
+SECTIONS.forEach(s=>{const d=document.createElement("details");d.className="sec";d.innerHTML=`<summary>${esc(s.title)}</summary>`;const b=document.createElement("div");b.className="body";d.appendChild(b);let done=false;d.addEventListener("toggle",()=>{if(d.open&&!done){done=true;drawSection(s,b)}});a.appendChild(d)});
+const v=document.createElement("p");v.className="sub";v.style.marginTop="20px";v.innerHTML='<a href="/" target="_blank" rel="noopener">Open my website in a new tab</a>';a.appendChild(v)}
+function clean(o){if(Array.isArray(o))return o.map(clean).filter(x=>x!==""&&x!=null);if(o&&typeof o==="object"){const r={};Object.keys(o).forEach(k=>{r[k]=clean(o[k])});return r}return o}
+async function load(){
+msg("Loading your content…","ok");
+try{const snap=await get(ref(db,"content"));const live=snap.exists()?snap.val():{};data=merge(clone(DEF),live);
+SECTIONS.forEach(s=>fix(s.fields,data));
+$("app").classList.remove("hide");$("bar").classList.remove("hide");msg("");draw()}
+catch(e){msg("Could not load your content. Check your internet and refresh. ("+esc(e.code||e.message)+")","bad")}}
+$("login").addEventListener("submit",async e=>{e.preventDefault();$("lg").disabled=true;msg("");
+try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}
+catch(err){const c=err.code||"";msg(c.includes("invalid")||c.includes("wrong")||c.includes("user-not-found")?"That email or password is not right.":"Could not log in: "+esc(c||err.message),"bad")}
+$("lg").disabled=false});
+$("fg").onclick=async()=>{const m=$("em").value.trim();if(!m){msg("Type your email first, then tap Forgot password.","bad");return}
+try{await sendPasswordResetEmail(auth,m);msg("If that email has an account, a reset link is on its way.","ok")}catch(e){msg("Could not send the reset email.","bad")}};
+$("out").onclick=()=>{if(dirty&&!confirm("You have unsaved changes. Log out anyway?"))return;signOut(auth)};
+onAuthStateChanged(auth,u=>{
+if(u){$("login").classList.add("hide");$("out").classList.remove("hide");load()}
+else{data=null;dirty=false;$("login").classList.remove("hide");$("out").classList.add("hide");$("app").classList.add("hide");$("bar").classList.add("hide");$("app").innerHTML=""}});
+$("save").onclick=async()=>{
+const b=$("save");b.disabled=true;$("st").textContent="Saving…";
+try{const out=clean(data);if(out.contact)out.contact.whatsapp=String(out.contact.whatsapp||"").replace(/\D/g,"");
+await set(ref(db,"content"),out);dirty=false;$("st").textContent="Saved. Your site is updated.";msg("")}
+catch(e){b.disabled=false;$("st").textContent="Not saved";msg(e.code==="PERMISSION_DENIED"||/permission/i.test(e.message||"")?"Saving was refused. Log in with the website owner email.":"Could not save: "+esc(e.code||e.message),"bad")}};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+</script></body></html>
